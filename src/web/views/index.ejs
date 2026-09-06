@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Panel del Bot</title>
+  <%- include('partials-style') %>
+</head>
+<body>
+  <header>
+    <a href="/">🤖 Panel del Bot</a>
+    <% if (user) { %>
+      <a class="btn" href="/dashboard">Ir al panel</a>
+    <% } else { %>
+      <a class="btn" href="/auth/discord">Iniciar sesión con Discord</a>
+    <% } %>
+  </header>
+  <div class="container">
+    <div class="card">
+      <h1>Bienvenido al panel de administración</h1>
+      <p>Desde aquí puedes configurar música, moderación, roles automáticos, niveles, tickets, canales temporales y bienvenidas sin tocar código.</p>
+      <% if (!user) { %>
+        <a class="btn" href="/auth/discord">Iniciar sesión con Discord</a>
+      <% } %>
+    </div>
+  </div>
+</body>
+</html>

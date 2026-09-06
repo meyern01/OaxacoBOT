@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Configurar <%= guild.name %></title>
+  <%- include('partials-style') %>
+</head>
+<body>
+  <header>
+    <a href="/">🤖 Panel del Bot</a>
+    <a class="btn" href="/dashboard">← Mis servidores</a>
+  </header>
+  <div class="container">
+    <h1>⚙️ Configuración de <%= guild.name %></h1>
+    <small>Los IDs de canal/rol se obtienen activando el "Modo desarrollador" en Discord y haciendo clic derecho → "Copiar ID".</small>
+
+    <form method="POST" action="/dashboard/<%= guild.id %>">
+      <div class="card">
+        <h2>👋 Bienvenida y despedida</h2>
+        <label>ID del canal de bienvenida</label>
+        <input type="text" name="welcomeChannelId" value="<%= config.welcomeChannelId || '' %>">
+        <label>Mensaje de bienvenida ({user}, {username}, {server}, {membercount})</label>
+        <textarea name="welcomeMessage"><%= config.welcomeMessage %></textarea>
+
+        <label>ID del canal de despedida</label>
+        <input type="text" name="leaveChannelId" value="<%= config.leaveChannelId || '' %>">
+        <label>Mensaje de despedida</label>
+        <textarea name="leaveMessage"><%= config.leaveMessage %></textarea>
+      </div>
+
+      <div class="card">
+        <h2>🎭 Roles automáticos</h2>
+        <label>ID del rol automático al entrar</label>
+        <input type="text" name="autoRoleId" value="<%= config.autoRoleId || '' %>">
+      </div>
+
+      <div class="card">
+        <h2>🛡️ Moderación</h2>
+        <label>ID del canal de logs de moderación</label>
+        <input type="text" name="modLogChannelId" value="<%= config.modLogChannelId || '' %>">
+        <div class="toggle-row">
+          <input type="checkbox" name="antiSpamEnabled" id="antiSpamEnabled" <%= config.antiSpamEnabled ? 'checked' : '' %>>
+          <label for="antiSpamEnabled" style="margin:0;">Anti-spam activado</label>
+        </div>
+        <div class="toggle-row">
+          <input type="checkbox" name="badWordsEnabled" id="badWordsEnabled" <%= config.badWordsEnabled ? 'checked' : '' %>>
+          <label for="badWordsEnabled" style="margin:0;">Filtro de palabras activado</label>
+        </div>
+        <label>Palabras prohibidas (separadas por coma)</label>
+        <textarea name="badWords"><%- JSON.parse(config.badWords || '[]').join(', ') %></textarea>
+      </div>
+
+      <div class="card">
+        <h2>⭐ Niveles</h2>
+        <div class="toggle-row">
+          <input type="checkbox" name="levelsEnabled" id="levelsEnabled" <%= config.levelsEnabled ? 'checked' : '' %>>
+          <label for="levelsEnabled" style="margin:0;">Sistema de niveles activado</label>
+        </div>
+        <label>ID del canal de anuncios de subida de nivel</label>
+        <input type="text" name="levelUpChannelId" value="<%= config.levelUpChannelId || '' %>">
+      </div>
+
+      <button class="btn" type="submit">💾 Guardar cambios</button>
+    </form>
+
+    <div class="card">
+      <h2>ℹ️ Otras configuraciones</h2>
+      <p><small>Tickets, canales de voz temporales y roles por reacción se configuran con comandos slash directamente en Discord: <code>/ticket-setup</code>, <code>/jointocreate</code>, <code>/reactionrole</code>.</small></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mis servidores</title>
+  <%- include('partials-style') %>
+</head>
+<body>
+  <header>
+    <a href="/">🤖 Panel del Bot</a>
+    <a class="btn" href="/logout">Cerrar sesión</a>
+  </header>
+  <div class="container">
+    <h2>Selecciona un servidor para administrar</h2>
+    <div class="guild-grid">
+      <% guilds.forEach(g => { %>
+        <a class="guild-item" href="/dashboard/<%= g.id %>">
+          <div><%= g.name %></div>
+        </a>
+      <% }) %>
+    </div>
+    <% if (guilds.length === 0) { %>
+      <p><small>No se encontraron servidores donde tengas permisos de Administrador y donde el bot esté presente.</small></p>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "discord-bot-completo",
+  "version": "1.0.0",
+  "description": "Bot de Discord todo-en-uno: música, moderación, roles automáticos, niveles, tickets, canales temporales y panel web",
+  "main": "src/bot.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/bot.js",
+    "dev": "nodemon src/bot.js",
+    "deploy-commands": "node src/deploy-commands.js",
+    "web": "node src/web/server.js",
+    "start:all": "node src/index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "@discordjs/voice": "^0.19.0",
+    "opusscript": "^0.1.1",
+    "play-dl": "^1.9.7",
+    "youtube-dl-exec": "^3.0.10",
+    "yt-search": "^2.10.4",
+    "ffmpeg-static": "^5.2.0",
+    "libsodium-wrappers": "^0.7.15",
+    "better-sqlite3": "^11.3.0",
+    "sequelize": "^6.37.3",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4",
+    "connect-sqlite3": "^0.9.15",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
