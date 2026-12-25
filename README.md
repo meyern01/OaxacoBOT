@@ -1,8 +1,10 @@
-# 🤖 Bot de Discord Todo-en-Uno
+<img src="img/portada.webp" width="100%" alt="OaxacoBOT">
+
+# OaxacoBOT
 
 Bot completo con música, moderación, roles automáticos, sistema de niveles, tickets, canales de voz temporales, bienvenidas, utilidades y un **panel web de administración**.
 
-## 📋 Funciones incluidas
+## Funciones incluidas
 
 - **Música**: `/play`, `/pause`, `/resume`, `/skip`, `/stop`, `/queue`, `/loop` (YouTube vía yt-dlp + links de Spotify)
 - **Moderación**: `/kick`, `/ban`, `/unban`, `/timeout`, `/warn`, `/warnings`, `/clear`
@@ -14,7 +16,7 @@ Bot completo con música, moderación, roles automáticos, sistema de niveles, t
 - **Utilidades**: `/poll`, `/anuncio`, `/recordatorio`
 - **Panel web**: login con Discord, elige tu servidor, configura todo con formularios
 
-## 🚀 Cómo ponerlo en marcha
+## Cómo ponerlo en marcha
 
 ### 1. Crea tu aplicación de Discord
 
@@ -95,7 +97,7 @@ npm run web    # solo el panel web
 
 El panel web queda disponible en `http://localhost:3000`.
 
-## 🌐 Cómo tenerlo online 24/7 (gratis o barato)
+## Cómo tenerlo online 24/7 (gratis o barato)
 
 | Opción | Costo | Notas |
 |---|---|---|
@@ -121,7 +123,7 @@ pm2 startup
 
 5. Si expones el panel web a internet, considera usar un dominio + HTTPS (por ejemplo con Nginx + Certbot).
 
-## 🗂️ Estructura del proyecto
+## Estructura del proyecto
 
 ```
 src/
@@ -135,13 +137,13 @@ src/
   web/                -> panel de administración (Express + EJS + login OAuth2)
 ```
 
-## 🛠️ Cómo agregar más funciones
+## Cómo agregar más funciones
 
 - Nuevo comando: crea un archivo en `src/commands/<categoria>/` siguiendo el mismo formato (`data` + `execute`), y corre `npm run deploy-commands` de nuevo.
 - Nuevo evento: crea un archivo en `src/events/` que exporte `{ name, execute }`.
 - La base de datos es SQLite (`data.sqlite`), no necesitas instalar ningún motor de base de datos aparte.
 
-## ⚠️ Notas importantes
+## Notas importantes
 
 - No compartas tu `DISCORD_TOKEN` ni tu `CLIENT_SECRET` con nadie ni los subas a un repositorio público (usa `.gitignore`).
 - El sistema de música usa **yt-dlp** (streaming) + **yt-search** (búsqueda) + **play-dl** (solo para resolver links de Spotify). yt-dlp se instala solo con `npm install`; requiere `ffmpeg` (ya incluido vía `ffmpeg-static`).
